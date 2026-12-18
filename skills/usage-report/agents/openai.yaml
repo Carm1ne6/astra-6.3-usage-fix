@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: report"
+  short_description: "See which chats, models and efforts used your limits"
+policy:
+  allow_implicit_invocation: true

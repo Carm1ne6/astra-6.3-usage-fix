@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: review"
+  short_description: "Review on a cheaper model, escalate on evidence"
+policy:
+  allow_implicit_invocation: false

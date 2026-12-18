@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/validate.py
+      - run: python3 tests/test_report.py
+      - run: bash tests/test_install.sh .
+
+  python38:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - run: python3 scripts/validate.py
+      - run: python3 tests/test_report.py
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/validate.py
+      - run: python tests/test_report.py
+      - name: install tests, Windows PowerShell 5.1
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_install.ps1
+      - name: install tests, PowerShell 7
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/test_install.ps1
+      - name: install tests, Git Bash
+        shell: bash
+        run: bash tests/test_install.sh .
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_report.py
+      - run: /bin/bash tests/test_install.sh .

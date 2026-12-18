@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: cache"
+  short_description: "Keep the prompt cache hitting so re-sent context costs less"
+policy:
+  allow_implicit_invocation: false

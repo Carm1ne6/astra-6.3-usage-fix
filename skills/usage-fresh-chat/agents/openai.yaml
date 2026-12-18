@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: fresh chat"
+  short_description: "Write a handoff and continue in a fresh, small chat"
+policy:
+  allow_implicit_invocation: true

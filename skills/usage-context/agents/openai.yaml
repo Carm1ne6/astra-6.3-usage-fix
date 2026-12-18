@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: context"
+  short_description: "Keep what every request carries small"
+policy:
+  allow_implicit_invocation: false

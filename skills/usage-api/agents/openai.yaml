@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: API"
+  short_description: "Cut GPT-6.3 Astra API bills: 272K step, cache, Batch"
+policy:
+  allow_implicit_invocation: false

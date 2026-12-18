@@ -1,0 +1,11 @@
+{
+  "name": "astra-6.3-usage-fix",
+  "version": "1.0.0",
+  "description": "Ten Agent Skills that make GPT-6.3 Astra usage last longer in Codex, the way OpenAI's docs and engineers recommend.",
+  "author": { "name": "Carm1ne6", "url": "https://github.com/Carm1ne6" },
+  "homepage": "https://github.com/Carm1ne6/astra-6.3-usage-fix",
+  "repository": "https://github.com/Carm1ne6/astra-6.3-usage-fix",
+  "license": "MIT",
+  "keywords": ["codex", "gpt-6.3-astra", "usage-limits", "agent-skills", "agents-md"],
+  "skills": "./skills/"
+}

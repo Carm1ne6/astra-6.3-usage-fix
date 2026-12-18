@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: audit"
+  short_description: "Measure and trim what every request carries"
+policy:
+  allow_implicit_invocation: false

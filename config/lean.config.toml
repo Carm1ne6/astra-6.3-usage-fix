@@ -1,0 +1,31 @@
+# Codex profile that spends GPT-6.3 Astra usage where it pays off.
+# Installed as ~/.codex/lean.config.toml (or $CODEX_HOME/lean.config.toml).
+# Start Codex with:  codex -p lean
+# Profile files like this one need Codex 0.134.0 or newer.
+
+model = "gpt-6.3-astra"
+
+# OpenAI's launch page: at medium effort GPT-6.3 Astra "achieves the highest
+# scores and the lowest cost per task across key benchmarks". Raise it per
+# task with /model when medium is not enough.
+model_reasoning_effort = "medium"
+
+# /review on GPT-6.2 Sol, 1/4 of Astra's credit rate. Our default, after
+# Rodrigo Roim's (OpenAI) review test on the GPT-6 family.
+review_model = "gpt-6.2-sol"
+
+# Codex's default. Set here because full-access modes switch it to "live".
+web_search = "cached"
+
+# Optional. Compact sooner, so long chats re-send less. 200000 is the example
+# threshold in OpenAI's compaction guide. For API-key users it also keeps
+# requests under the 272,000-token long-context price step. Off by default,
+# because compaction drops detail.
+# model_auto_compact_token_limit = 200000
+
+[agents]
+# Without these, subagents inherit the parent chat's model and effort.
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"
+# Our cap: at most 3 subagents open at once.
+max_concurrent_threads_per_session = 3

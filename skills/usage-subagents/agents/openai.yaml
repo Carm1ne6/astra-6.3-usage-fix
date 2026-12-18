@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: subagents"
+  short_description: "Spawn subagents on cheaper models, few at a time"
+policy:
+  allow_implicit_invocation: true

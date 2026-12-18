@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: pick model"
+  short_description: "Pick the model, effort and speed that the task needs"
+policy:
+  allow_implicit_invocation: false

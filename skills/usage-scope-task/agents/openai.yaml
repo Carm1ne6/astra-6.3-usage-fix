@@ -1,0 +1,5 @@
+interface:
+  display_name: "Usage: scope task"
+  short_description: "Write a tight brief so no usage goes to unasked work"
+policy:
+  allow_implicit_invocation: true
