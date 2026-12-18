@@ -13,10 +13,16 @@ function Run([string]$file) {
   if ($LASTEXITCODE -ne 0) { Write-Host $out; throw "$file exited with $LASTEXITCODE" }
   return $out
 }
-function Snap([string]$dir) {
-  if (-not (Test-Path -LiteralPath $dir)) { return '' }
-  (Get-ChildItem -LiteralPath $dir -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
+# Only the folders the installer owns: PowerShell 7 itself writes cache files under the user folder.
+function Snap {
+  (@(Join-Path $env:USERPROFILE '.agents'), $env:CODEX_HOME | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
+    Get-ChildItem -LiteralPath $_ -Recurse -File -Force } | Sort-Object FullName | ForEach-Object {
     $_.FullName + ' ' + (Get-FileHash -LiteralPath $_.FullName).Hash }) -join "`n"
+}
+function Same([string]$a, [string]$b) {
+  if ($a -eq $b) { return $true }
+  Compare-Object ($a -split "`n") ($b -split "`n") | ForEach-Object { Write-Host "  $($_.SideIndicator) $($_.InputObject)" }
+  return $false
 }
 
 $t = Join-Path ([System.IO.Path]::GetTempPath()) ("usagefix-" + [guid]::NewGuid().ToString('N'))
@@ -41,9 +47,9 @@ try {
   Check 'no BOM written' ([System.IO.File]::ReadAllBytes($agents)[0] -ne 0xEF)
   Check 'config.toml not created' (-not (Test-Path (Join-Path $env:CODEX_HOME 'config.toml')))
 
-  $before = Snap $env:USERPROFILE
+  $before = Snap
   $out = Run 'install.ps1'
-  Check 'second install changes nothing' ($before -eq (Snap $env:USERPROFILE))
+  Check 'second install changes nothing' (Same $before (Snap))
   Check 'second install says up to date' ($out.Contains('= usage-report (up to date)'))
 
   Add-Content -LiteralPath (Join-Path $skills 'usage-cache/SKILL.md') -Value 'my edit'
@@ -55,9 +61,9 @@ try {
   Check 'skills removed' (@(Get-ChildItem -LiteralPath $skills -Directory).Count -eq 0)
   Check 'profile removed' (-not (Test-Path -LiteralPath $profilePath))
   Check 'your AGENTS.md is back as it was' ([System.IO.File]::ReadAllText($agents) -ceq "my own rule`r`n")
-  $before = Snap $env:USERPROFILE
+  $before = Snap
   Run 'uninstall.ps1' | Out-Null
-  Check 'second uninstall changes nothing' ($before -eq (Snap $env:USERPROFILE))
+  Check 'second uninstall changes nothing' (Same $before (Snap))
 
   Remove-Item -LiteralPath $agents -Force
   Run 'install.ps1' | Out-Null
